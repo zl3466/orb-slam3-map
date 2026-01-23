@@ -1,0 +1,58 @@
+docker exec -it orbslam3 bash
+
+# Rebuild ORB-SLAM3 (after code changes to src/):
+# First rebuild the main library (which includes Tracking.cc):
+cd /ORB_SLAM3 && ./build.sh
+# Then rebuild the ROS node:
+cd /ORB_SLAM3 && ./build_ros.sh
+
+
+
+
+
+# Run ORB-SLAM3 Mono:
+rosrun ORB_SLAM3 Mono /ORB_SLAM3/Vocabulary/ORBvoc.txt /ORB_SLAM3/may/mike_mono.yaml /camera/image_raw:=/camera/front_left/image_raw
+rosrun ORB_SLAM3 Mono /ORB_SLAM3/Vocabulary/ORBvoc.txt /ORB_SLAM3/may/mike_mono.yaml /camera/image_raw:=/camera/front_center/image_raw
+
+# Run ORB-SLAM3 Mono-Inertial (with IMU):
+rosrun ORB_SLAM3 Mono_Inertial /ORB_SLAM3/Vocabulary/ORBvoc.txt /ORB_SLAM3/may/mike_mono_imu.yaml /camera/image_raw:=/camera/front_left/image_raw /imu:=/imu/data
+
+# In another terminal, play the bag:
+# Try different playback rates if initialization fails:
+rosbag play /media/zl3466/新加卷1/MARS_10Hz_long/pose_optimization/rosbags/3cam/scene_2_short.bag -r 0.5
+
+# Check bag info:
+# rosbag info /media/zl3466/新加卷1/MARS_10Hz_long/pose_optimization/rosbags/3cam/scene_2_short.bag
+
+
+
+
+
+
+# stereo mode (without rectification):
+rosrun ORB_SLAM3 Stereo /ORB_SLAM3/Vocabulary/ORBvoc.txt /ORB_SLAM3/may/mike_stereo.yaml false /camera/left/image_raw:=/camera/front_left/image_raw /camera/right/image_raw:=/camera/front_right/image_raw
+
+# stereo mode (with rectification):
+rosrun ORB_SLAM3 Stereo /ORB_SLAM3/Vocabulary/ORBvoc.txt /ORB_SLAM3/may/mike_stereo.yaml true /camera/left/image_raw:=/camera/front_left/image_raw /camera/right/image_raw:=/camera/front_right/image_raw
+
+
+
+
+# New Commands
+# Step 0: enter the docker container:
+docker exec -it orbslam3 bash
+
+# Step 1: in terminal 1, start ros core
+roscore
+
+# Step 2: run mono with saved dir
+rosrun ORB_SLAM3 Mono \
+/ORB_SLAM3/Vocabulary/ORBvoc.txt \
+/ORB_SLAM3/may/mike_mono.yaml \
+/camera/image_raw:=/camera/front_center/image_raw \
+_save_dir:=/home/zl3466/Documents/ros1/orbslam3_docker/output/scene_2_short
+
+# Step 3: replay the rosbag
+rosbag play /media/zl3466/新加卷1/MARS_10Hz_long/pose_optimization/rosbags/3cam/scene_2_short.bag
+
+
