@@ -1,0 +1,84 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV) 
+Camera.fx: 1328.885509
+Camera.fy: 1325.232177
+Camera.cx: 714.85338
+Camera.cy: 483.78497
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+# Camera frames per second 
+Camera.fps: 10.0
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+# Camera resolution
+Camera.width: 1440
+Camera.height: 928
+
+# Transformation from cam to imu
+Tbc: !!opencv-matrix
+  rows: 4
+  cols: 4
+  dt: f
+  data: [0.8625910526, 0.5058995759, -0.0015149452, -0.5640239294, 
+        0.0159127814, -0.0241390021, 0.9995819586, 0.9681325646, 
+        0.5056515197, -0.8622545608, -0.0288723566, -0.4778858117, 
+        0.0000000000, 0.0000000000, 0.0000000000, 1.0000000000]
+
+# Do not insert KFs when recently lost
+IMU.InsertKFsWhenLost: 0
+
+# IMU noise (reasonable defaults, adjust based on your IMU specs)
+# Typical values for consumer-grade IMUs are in the range of:
+# NoiseGyro: 1e-4 to 1e-3 rad/s^0.5
+# NoiseAcc: 1e-3 to 1e-2 m/s^1.5
+IMU.NoiseGyro: 1.7e-4 # rad/s^0.5 (typical IMU gyro noise)
+IMU.NoiseAcc: 2.0e-3 # m/s^1.5 (typical IMU accel noise)
+IMU.GyroWalk: 1.9e-5 # rad/s^1.5 (gyro random walk)
+IMU.AccWalk: 3.0e-3 # m/s^2.5 (accel random walk)
+IMU.Frequency: 200 # Hz (IMU should run faster than camera, adjust to your actual IMU rate)
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 2000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.1
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 1
+Viewer.PointSize:2
+Viewer.CameraSize: 0.15
+Viewer.CameraLineWidth: 2
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -10
+Viewer.ViewpointZ: -0.1
+Viewer.ViewpointF: 2000

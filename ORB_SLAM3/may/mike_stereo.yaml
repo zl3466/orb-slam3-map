@@ -1,0 +1,129 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV) 
+# Using left camera (FL) intrinsics as reference
+Camera.fx: 1324.529709
+Camera.fy: 1328.240018
+Camera.cx: 737.189826
+Camera.cy: 414.643691
+
+# Using left camera (FL) distortion coefficients as reference
+# Camera.k1: 0.048982
+# Camera.k2: -0.515536
+# Camera.p1: 1.132129
+# Camera.p2: -0.912778
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+
+Camera.width: 1440
+Camera.height: 928
+
+# Camera frames per second 
+Camera.fps: 10.0
+
+# mike baseline is approximately 0.2067m
+# stereo baseline times fx (using left camera fx)
+Camera.bf: 273.78
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+# Close/Far threshold. Baseline times.
+ThDepth: 40.0
+
+#--------------------------------------------------------------------------------------------
+# Stereo Rectification. Only if you need to pre-rectify the images.
+# Camera.fx, .fy, etc must be the same as in LEFT.P
+# NOTE: If you haven't done stereo calibration, you need to perform cv::stereoRectify()
+# to get proper R and P matrices. The values below assume both cameras have the same
+# intrinsics and use identity rectification (which may not be accurate).
+#--------------------------------------------------------------------------------------------
+LEFT.height: 928
+LEFT.width: 1440
+LEFT.D: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [0.048982, -0.515536, 1.132129, -0.912778, 0.0]
+LEFT.K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [1324.529709, 0.0, 737.189826, 0.0, 1328.240018, 414.643691, 0.0, 0.0, 1.0]
+LEFT.R:  !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [0.86259105, 0.01591278, 0.50565152, -0.50589958, 0.02413900, 0.86225456, 0.00151495, -0.99958196, 0.02887236]
+LEFT.P:  !!opencv-matrix
+   rows: 3
+   cols: 4
+   dt: d
+   data: [1143.644278, -715.804698, 691.034868, 4020.370847, -671.327899, -382.407964, 1157.252754, 750.946269, 0.001515, -0.999582, 0.028872, 1.480000]
+
+RIGHT.height: 928
+RIGHT.width: 1440
+RIGHT.D: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [0.017433, -0.421218, 1.443816, -1.891644, 0.0]
+RIGHT.K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [1330.093619, 0.0, 712.892153, 0.0, 1323.934502, 459.816606, 0.0, 0.0, 1.0]
+RIGHT.R:  !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [-0.844000, -0.003396, 0.536332, -0.536342, 0.005893, -0.843980, -0.000295, -0.999977, -0.006795]
+RIGHT.P:  !!opencv-matrix
+   rows: 3
+   cols: 4
+   dt: d
+   data: [-1122.809752, -717.392558, 708.526948, 3996.715434, -710.217671, -452.003475, -1120.498816, 543.699946, -0.000295, -0.999977, -0.006795, 1.480000]
+
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 2000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.6
+Viewer.KeyFrameLineWidth: 2
+Viewer.GraphLineWidth: 1
+Viewer.PointSize:2
+Viewer.CameraSize: 0.7
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -100
+Viewer.ViewpointZ: -0.1
+Viewer.ViewpointF: 2000
+
